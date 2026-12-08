@@ -1,0 +1,79 @@
+# Tags a release once its version reaches main. A release PR sets "version" in the root
+# package.json and adds its CHANGELOG section; after it merges, this workflow creates the tag
+# v<version> on the commit that set the version, with a GitHub release whose notes are that
+# CHANGELOG section, then builds the Windows installer for it and attaches it to the
+# release and to the updates repository the installed app checks (windows-installer.yml). A
+# push does nothing while that tag already exists; a run started by hand then only rebuilds
+# and re-attaches that release's installer.
+name: Release
+
+on:
+  push:
+    branches: [main]
+    # The workflow itself too, so that adding it tags a version already on main.
+    paths: [package.json, .github/workflows/release.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    name: Tag the version on main
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      # The tag this run created; empty when the version was already tagged.
+      tag: ${{ steps.release.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The whole history: the tag goes on the commit that set the version.
+          fetch-depth: 0
+      - name: Create the tag and the release
+        id: release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          tag="v$version"
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" > /dev/null; then
+            echo "$tag already exists; no new release."
+            # Started by hand, the run rebuilds that release's installer, e.g. after a failed build.
+            if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then echo "tag=$tag" >> "$GITHUB_OUTPUT"; fi
+            exit 0
+          fi
+          commit=$(git log -1 --format=%H -G'"version"' -- package.json)
+          # The CHANGELOG section of this version, without its heading.
+          awk -v v="$version" '
+            index($0, "## [" v "]") == 1 { on = 1; next }
+            on && /^## \[/ { exit }
+            on && /^\[[^]]+\]: / { exit }
+            on { print }
+          ' CHANGELOG.md > notes.md
+          if ! grep -q '[^[:space:]]' notes.md; then
+            echo "CHANGELOG.md has no section for $version" >&2
+            exit 1
+          fi
+          echo "Tagging $tag on $commit"
+          gh release create "$tag" --target "$commit" --title "Agent Tycoon $tag" --notes-file notes.md
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+  installer:
+    name: Windows installer
+    needs: tag
+    if: needs.tag.outputs.tag != ''
+    permissions:
+      contents: write
+    uses: ./.github/workflows/windows-installer.yml
+    with:
+      tag: ${{ needs.tag.outputs.tag }}
+    # UPDATES_TOKEN: the installer also goes to the public updates repository.
+    secrets: inherit

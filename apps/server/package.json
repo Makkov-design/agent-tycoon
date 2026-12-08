@@ -1,0 +1,29 @@
+{
+  "name": "@agent-tycoon/server",
+  "version": "0.3.23",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --clear-screen=false src/index.ts --office-url=http://localhost:5173",
+    "start": "tsx src/index.ts",
+    "build": "node scripts/bundle.mjs",
+    "smoke:bundle": "node scripts/smoke-bundle.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@agent-tycoon/core": "workspace:*",
+    "@agent-tycoon/shared": "workspace:*",
+    "@fastify/static": "^10.1.5",
+    "@fastify/websocket": "^11.3.3",
+    "fastify": "^5.12.5",
+    "tsx": "^4.23.15"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "@types/ws": "^8.18.1",
+    "esbuild": "^0.28.2",
+    "vitest": "^5.0.3",
+    "ws": "^8.18.3"
+  }
+}

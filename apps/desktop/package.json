@@ -1,0 +1,28 @@
+{
+  "name": "@agent-tycoon/desktop",
+  "version": "0.3.23",
+  "private": true,
+  "description": "Agent Tycoon as a desktop app: an Electron shell around the game server and the web office.",
+  "author": "Makkov",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "pnpm build && electron .",
+    "smoke": "pnpm build && electron . --smoke",
+    "stage": "node scripts/stage.mjs",
+    "dist:dir": "node scripts/stage.mjs && electron-builder --dir --publish never",
+    "dist:win": "node scripts/stage.mjs && electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "@agent-tycoon/server": "workspace:*",
+    "@types/node": "^22.19.0",
+    "electron": "^39.2.0",
+    "electron-builder": "^26.15.3"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.9"
+  }
+}

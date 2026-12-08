@@ -1,0 +1,1773 @@
+/*
+ * The «Koala» interface style: Agent Tycoon dressed after the Koala UI design system.
+ *
+ * It is on while `<html data-ui="koala">` (state/ui.ts, `uiStyle`); every rule here is scoped to
+ * that attribute, so the classic look (tokens.css + styles.css) is untouched when it is off.
+ * The components and their classes are the same in both styles: this file only re-dresses them.
+ *
+ * Source. Colours, radii, shadows, motion and type follow the Free tier of Koala UI
+ * (https://www.koalaui.com, tokens in registry/koala.css and the recipes in components/ui of
+ * github.com/jespinosa19/koala-ui). Koala UI is © 2026 Koala UI; its license lets an end product
+ * use, copy and modify the Free tier at no cost, but not resell it or build a competing UI kit
+ * from it. Inter and DM Sans are under the SIL Open Font License 1.1 (@fontsource packages).
+ *
+ * What makes it Koala:
+ * - the docked shell: a near-black frame (`--canvas`) that the top bar and the rail sit on, with
+ *   the docks and the office set into it as one rounded sheet;
+ * - neutral greys with one orange accent (#F84416) for the action a view leads with;
+ * - alpha strokes and quiet fills, hairline rings and soft shadows instead of borders;
+ * - pill buttons, 12px fields, 16–20px cards and dialogs, segmented tabs, soft-tint badges;
+ * - Inter for the interface, DM Sans for headings, sentence-case labels.
+ */
+
+/* ===== Type =====
+ * The classic rules ask for Nunito's heavy weights (700 for buttons, tags and rows, 800 for
+ * titles). Koala's type is lighter, so the Koala face maps the weights instead of each rule
+ * being rewritten: up to 499 is Inter Regular, 500 Medium, 600 SemiBold, 700 Medium again (the
+ * classic «bold» reads as Koala's medium) and 800–900 SemiBold. In this file 400, 500 and 600
+ * mean what they say. DM Sans has no Cyrillic: Russian headings fall back to Inter by glyph. */
+@font-face {
+  font-family: 'Koala Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 499;
+  src: url('@fontsource/inter/files/inter-latin-400-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Koala Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 499;
+  src: url('@fontsource/inter/files/inter-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+    U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Koala Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 499;
+  src: url('@fontsource/inter/files/inter-cyrillic-400-normal.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Koala Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 499;
+  src: url('@fontsource/inter/files/inter-cyrillic-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Koala Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('@fontsource/inter/files/inter-latin-500-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Koala Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('@fontsource/inter/files/inter-latin-ext-500-normal.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+    U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Koala Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('@fontsource/inter/files/inter-cyrillic-500-normal.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Koala Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('@fontsource/inter/files/inter-cyrillic-ext-500-normal.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Koala Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('@fontsource/inter/files/inter-latin-600-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Koala Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('@fontsource/inter/files/inter-latin-ext-600-normal.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+    U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Koala Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('@fontsource/inter/files/inter-cyrillic-600-normal.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Koala Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('@fontsource/inter/files/inter-cyrillic-ext-600-normal.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Koala Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('@fontsource/inter/files/inter-latin-500-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Koala Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('@fontsource/inter/files/inter-latin-ext-500-normal.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+    U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Koala Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('@fontsource/inter/files/inter-cyrillic-500-normal.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Koala Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('@fontsource/inter/files/inter-cyrillic-ext-500-normal.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Koala Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 800 900;
+  src: url('@fontsource/inter/files/inter-latin-600-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Koala Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 800 900;
+  src: url('@fontsource/inter/files/inter-latin-ext-600-normal.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+    U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Koala Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 800 900;
+  src: url('@fontsource/inter/files/inter-cyrillic-600-normal.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Koala Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 800 900;
+  src: url('@fontsource/inter/files/inter-cyrillic-ext-600-normal.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Koala Heading';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 549;
+  src: url('@fontsource/dm-sans/files/dm-sans-latin-500-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Koala Heading';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 549;
+  src: url('@fontsource/dm-sans/files/dm-sans-latin-ext-500-normal.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+    U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Koala Heading';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 550 900;
+  src: url('@fontsource/dm-sans/files/dm-sans-latin-600-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Koala Heading';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 550 900;
+  src: url('@fontsource/dm-sans/files/dm-sans-latin-ext-600-normal.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+    U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ===== Tokens =====
+ * The same names as tokens.css, so every classic rule picks the Koala values up by itself.
+ * Dark is the default. The top bar and the rail sit on the black frame in both themes, so they
+ * always take the dark values (Koala pins its rail `.dark`); a popover that drops from the top
+ * bar takes the page's theme again below. Koala's own additions: `--canvas` (the frame),
+ * `--raised` (a selected segment), `--ring` (the 3px accent halo of a focused field),
+ * `--accent-text` (accent as text on a light ground), `--line-input`, `--shadow-xs`,
+ * `--shadow-xl`, `--font-heading` and `--ease-out`. */
+:root[data-ui='koala'],
+[data-ui='koala'] .topbar,
+[data-ui='koala'] .rail {
+  --canvas: oklch(0.145 0 0);
+  --bg: oklch(0.145 0 0);
+  --surface: oklch(0.205 0 0);
+  --surface-2: oklch(1 0 0 / 5%);
+  --surface-3: oklch(1 0 0 / 9%);
+  --raised: oklch(1 0 0 / 10%);
+  --border: oklch(1 0 0 / 10%);
+  --border-soft: oklch(1 0 0 / 6%);
+  --border-strong: oklch(1 0 0 / 18%);
+  --line-input: oklch(1 0 0 / 15%);
+  --scrim: oklch(0 0 0 / 55%);
+  --text: oklch(0.985 0 0);
+  --muted: oklch(0.708 0 0);
+  --faint: oklch(0.556 0 0);
+  --accent: oklch(0.648 0.222 34.2);
+  --accent-hover: color-mix(in oklch, var(--accent) 88%, white);
+  --accent-ink: oklch(1 0 0);
+  --accent-shadow: transparent;
+  --accent-soft: color-mix(in oklch, var(--accent) 16%, transparent);
+  --accent-text: var(--accent);
+  --ring: color-mix(in oklch, var(--accent) 22%, transparent);
+  --link: oklch(0.78 0.14 245);
+  --link-soft: color-mix(in oklch, var(--link) 15%, transparent);
+  --ok: oklch(0.8 0.17 155);
+  --ok-soft: color-mix(in oklch, var(--ok) 15%, transparent);
+  --warn: oklch(0.84 0.15 85);
+  --warn-soft: color-mix(in oklch, var(--warn) 15%, transparent);
+  --danger: oklch(0.704 0.191 22.216);
+  --danger-soft: color-mix(in oklch, var(--danger) 15%, transparent);
+  --pm: oklch(0.78 0.16 310);
+  --architect: oklch(0.78 0.13 192);
+  --developer: oklch(0.76 0.14 258);
+  --qa: oklch(0.83 0.15 50);
+  --designer: oklch(0.8 0.17 350);
+  --design: var(--designer);
+  --tech: var(--link);
+  --shadow-xs: 0 1px 2px oklch(0 0 0 / 0.25);
+  --shadow-s: 0 4px 6px -1px oklch(0 0 0 / 0.4), 0 2px 4px -2px oklch(0 0 0 / 0.3);
+  --shadow: 0 10px 15px -3px oklch(0 0 0 / 0.4), 0 4px 6px -4px oklch(0 0 0 / 0.3);
+  --shadow-xl: 0 20px 25px -5px oklch(0 0 0 / 0.45), 0 8px 10px -6px oklch(0 0 0 / 0.3);
+  --radius: 16px;
+  --radius-s: 12px;
+  --font: 'Koala Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: 'Koala Heading', 'Koala Sans', ui-sans-serif, system-ui, sans-serif;
+  /* Koala has no pixel face: what was set in Press Start 2P takes the heading face. */
+  --pixel: var(--font-heading);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  color-scheme: dark;
+}
+
+:root[data-ui='koala'][data-theme='light'],
+[data-ui='koala'][data-theme='light'] .topbar :is(.menu, .audio__menu, .popover) {
+  --bg: oklch(1 0 0);
+  --surface: oklch(1 0 0);
+  --surface-2: oklch(0.145 0 0 / 4.1%);
+  --surface-3: oklch(0.145 0 0 / 7.5%);
+  --raised: oklch(1 0 0);
+  --border: oklch(0.145 0 0 / 10.6%);
+  --border-soft: oklch(0.145 0 0 / 6%);
+  --border-strong: oklch(0.145 0 0 / 18%);
+  --line-input: oklch(0.145 0 0 / 14%);
+  --scrim: oklch(0 0 0 / 50%);
+  --text: oklch(0.145 0 0);
+  --muted: oklch(0.556 0 0);
+  --faint: oklch(0.66 0 0);
+  --accent-text: color-mix(in oklch, var(--accent), black 24%);
+  --ring: color-mix(in oklch, var(--accent) 14%, transparent);
+  --accent-soft: color-mix(in oklch, var(--accent) 11%, transparent);
+  --link: color-mix(in oklch, oklch(0.685 0.169 237.323), black 30%);
+  --link-soft: color-mix(in oklch, oklch(0.685 0.169 237.323) 12%, transparent);
+  --ok: color-mix(in oklch, oklch(0.723 0.219 149.579), black 28%);
+  --ok-soft: color-mix(in oklch, oklch(0.723 0.219 149.579) 13%, transparent);
+  --warn: color-mix(in oklch, oklch(0.769 0.188 70.08), black 34%);
+  --warn-soft: color-mix(in oklch, oklch(0.769 0.188 70.08) 15%, transparent);
+  --danger: oklch(0.577 0.245 27.325);
+  --danger-soft: color-mix(in oklch, var(--danger) 10%, transparent);
+  --pm: oklch(0.52 0.22 310);
+  --architect: oklch(0.5 0.15 192);
+  --developer: oklch(0.55 0.21 262);
+  --qa: oklch(0.56 0.18 45);
+  --designer: oklch(0.54 0.21 350);
+  --shadow-xs: 0 1px 2px oklch(0 0 0 / 0.05);
+  --shadow-s: 0 4px 6px -1px oklch(0 0 0 / 0.1), 0 2px 4px -2px oklch(0 0 0 / 0.1);
+  --shadow: 0 10px 15px -3px oklch(0 0 0 / 0.1), 0 4px 6px -4px oklch(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px oklch(0 0 0 / 0.1), 0 8px 10px -6px oklch(0 0 0 / 0.1);
+  color-scheme: light;
+}
+
+/* ===== Base ===== */
+[data-ui='koala'] body {
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures contextual;
+}
+[data-ui='koala'] :is(h1, h2, h3, h4) {
+  font-family: var(--font-heading);
+  letter-spacing: -0.01em;
+}
+[data-ui='koala'] :is(input[type='checkbox'], input[type='radio'], input[type='range']) {
+  accent-color: var(--accent);
+}
+[data-ui='koala'] .link {
+  font-weight: 500;
+}
+[data-ui='koala'] kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  min-width: 20px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 6px;
+  background: color-mix(in oklch, var(--text) 8%, transparent);
+  color: var(--muted);
+  font: 500 11px/1 var(--mono);
+}
+[data-ui='koala'] .kbd--inverse {
+  background: oklch(1 0 0 / 22%);
+  color: inherit;
+}
+
+/* ===== Shell: the black frame, the top bar and rail on it, the sheet set into it ===== */
+[data-ui='koala'] .app {
+  background: var(--canvas);
+}
+[data-ui='koala'] .topbar {
+  background: var(--canvas);
+  border-bottom: 0;
+  color: var(--text);
+  padding: 0 8px 0 6px;
+  gap: 6px;
+}
+[data-ui='koala'] .topbar .dot {
+  margin: 0 2px;
+}
+[data-ui='koala'] .logo,
+[data-ui='koala'] .hud__logo {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: none;
+  font-family: var(--font-heading);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+[data-ui='koala'] .logo--big,
+[data-ui='koala'] .hud__logo--big {
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border-radius: 16px;
+  font-size: 18px;
+}
+[data-ui='koala'] .brand__name {
+  font-weight: 600;
+}
+[data-ui='koala'] .brand__sub {
+  font-size: 12px;
+}
+/* When the top bar is tight the company and its phase keep room to be read, and the mode pill
+   gives way (styles.css). */
+[data-ui='koala'] .brand {
+  min-width: 150px;
+  max-width: 240px;
+}
+[data-ui='koala'] .pill {
+  padding: 2px 8px;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 16px;
+}
+[data-ui='koala'] .pill--phase {
+  background: var(--surface-3);
+}
+[data-ui='koala'] .pill--sim {
+  border-color: transparent;
+  color: var(--accent-text);
+}
+[data-ui='koala'] .clock {
+  padding: 0 6px;
+  font-weight: 500;
+}
+[data-ui='koala'] .counter {
+  padding: 0 6px;
+}
+[data-ui='koala'] .clock__time {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+[data-ui='koala'] .counter b {
+  font-size: 13px;
+  font-weight: 600;
+}
+[data-ui='koala'] .select--compact {
+  height: 30px;
+  padding: 0 6px 0 9px;
+  border-color: var(--border);
+  border-radius: 10px;
+  background: transparent;
+  font-weight: 500;
+}
+[data-ui='koala'] .select--compact:hover:not(:disabled),
+[data-ui='koala'] .select--compact.is-open {
+  background: var(--surface-2);
+}
+
+[data-ui='koala'] .rail {
+  background: var(--canvas);
+  border-right: 0;
+  padding: 4px 0 8px;
+  gap: 2px;
+}
+[data-ui='koala'] .rail__btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  font-size: 16px;
+  transition:
+    background-color 0.16s var(--ease-out),
+    color 0.16s var(--ease-out);
+}
+[data-ui='koala'] .rail__btn:hover {
+  background: var(--surface-2);
+}
+[data-ui='koala'] .rail__btn.is-on {
+  background: var(--surface-3);
+  color: var(--text);
+}
+[data-ui='koala'] .rail__dot {
+  top: 6px;
+  right: 6px;
+  background: var(--accent);
+  border-color: var(--canvas);
+}
+
+/* The sheet: an 8px gutter of frame on the sides the chrome does not hold, every corner rounded,
+   a hairline ring for its edge (the only edge in the dark theme, where frame and sheet are one tone). */
+[data-ui='koala'] .body {
+  margin: 0 8px 8px 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--bg);
+  box-shadow: 0 0 0 1px var(--border);
+}
+[data-ui='koala'] .dock {
+  background: var(--bg);
+}
+[data-ui='koala'] .dock__head {
+  height: 48px;
+  padding: 0 8px 0 16px;
+  gap: 8px;
+}
+[data-ui='koala'] .dock__title {
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+[data-ui='koala'] .dock__count {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+[data-ui='koala'] :is(.dock__body, .card__body, .feed__list)::-webkit-scrollbar-thumb {
+  background: var(--surface-3);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+/* ===== Icons =====
+ * The same Tabler icons as the classic look (ui/Icon.tsx), sized to Koala's controls. */
+[data-ui='koala'] .rail__btn .icon {
+  width: 18px;
+  height: 18px;
+}
+[data-ui='koala'] :is(.btn--icon, .palette__ico, .pill--mode) .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* ===== Controls ===== */
+[data-ui='koala'] .btn {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: var(--shadow-xs);
+  font-size: 13px;
+  font-weight: 500;
+  transition:
+    background-color 0.16s var(--ease-out),
+    border-color 0.16s var(--ease-out),
+    color 0.16s var(--ease-out),
+    transform 0.16s var(--ease-out);
+}
+[data-ui='koala'] .btn:hover:not(:disabled) {
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+[data-ui='koala'] .btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+[data-ui='koala'] .btn--ghost {
+  border-color: transparent;
+  box-shadow: none;
+}
+[data-ui='koala'] .btn--ghost:hover:not(:disabled) {
+  border-color: transparent;
+}
+/* An icon-only button is a square with the fields' corner, so it sits level with them. */
+[data-ui='koala'] .btn--icon {
+  width: 32px;
+  padding: 0;
+  border-radius: 10px;
+}
+[data-ui='koala'] .btn--small {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12.5px;
+}
+/* A label on several lines is a rounded box, not a pill. */
+[data-ui='koala'] .btn.btn--wrap {
+  height: auto;
+  min-height: 28px;
+  border-radius: 14px;
+}
+[data-ui='koala'] .btn--small.btn--icon {
+  width: 28px;
+  padding: 0;
+  border-radius: 9px;
+}
+[data-ui='koala'] .btn--tiny {
+  height: 22px;
+  padding: 0 8px;
+  font-size: 11.5px;
+}
+[data-ui='koala'] .btn--primary {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: var(--shadow-xs);
+}
+[data-ui='koala'] .btn--primary:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--accent-hover);
+}
+/* Destructive is a soft fill, not a red slab: the hue at a tenth behind a red label. */
+[data-ui='koala'] .btn--danger {
+  border-color: transparent;
+  background: var(--danger-soft);
+  color: var(--danger);
+  box-shadow: none;
+}
+[data-ui='koala'] .btn--danger:hover:not(:disabled) {
+  border-color: transparent;
+  background: color-mix(in oklch, var(--danger) 20%, transparent);
+}
+[data-ui='koala'] .btn.is-on,
+[data-ui='koala'] .btn--active {
+  border-color: transparent;
+  background: var(--surface-3);
+  color: var(--text);
+  box-shadow: none;
+}
+/* The top bar holds a lot on one line: its controls keep the classic sizes so it fits as before. */
+[data-ui='koala'] .topbar .btn {
+  height: 30px;
+  padding: 0 10px;
+}
+[data-ui='koala'] .topbar .btn--icon {
+  width: 30px;
+  padding: 0;
+}
+[data-ui='koala'] .topbar .btn--small {
+  height: 26px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+[data-ui='koala'] .topbar .btn--small.btn--icon {
+  width: 26px;
+  padding: 0;
+}
+[data-ui='koala'] .topbar .pill {
+  padding: 1px 7px;
+  font-size: 11px;
+}
+/* A segmented choice (language, style, theme): Koala's tabs, a track with a raised segment. */
+[data-ui='koala'] .segmented {
+  display: inline-flex;
+  gap: 2px;
+  width: max-content;
+  max-width: 100%;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+[data-ui='koala'] .segmented .btn {
+  height: 28px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted);
+}
+[data-ui='koala'] .segmented .btn:hover:not(:disabled) {
+  background: transparent;
+  color: var(--text);
+}
+[data-ui='koala'] .segmented .btn--active,
+[data-ui='koala'] .segmented .btn--active:hover:not(:disabled) {
+  background: var(--raised);
+  color: var(--text);
+  box-shadow:
+    var(--shadow-xs),
+    0 0 0 1px var(--border);
+}
+[data-ui='koala'] .input {
+  min-height: 36px;
+  padding: 7px 12px;
+  border: 1px solid var(--line-input);
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: var(--shadow-xs);
+  font-size: 13.5px;
+  transition:
+    border-color 0.16s var(--ease-out),
+    box-shadow 0.16s var(--ease-out);
+}
+[data-ui='koala'] .input::placeholder {
+  color: var(--muted);
+}
+[data-ui='koala'] .input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--ring);
+}
+[data-ui='koala'] .input.is-invalid,
+[data-ui='koala'] .input.is-invalid:focus {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px var(--danger-soft);
+}
+/* The drop-down (kit/Select.tsx): a field like the others, ringed while its list is open; the
+ * list is a floating surface with soft rows. */
+[data-ui='koala'] .select.input {
+  padding: 0 10px 0 12px;
+}
+[data-ui='koala'] .select.input.is-open {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--ring);
+}
+[data-ui='koala'] .select__list {
+  padding: 4px;
+  border: 0;
+  border-radius: 14px;
+  box-shadow:
+    var(--shadow),
+    0 0 0 1px var(--border);
+  font-size: 13.5px;
+  animation: pop 0.16s var(--ease-out);
+}
+[data-ui='koala'] .select__option {
+  border-radius: 10px;
+}
+[data-ui='koala'] .select__option.is-active {
+  background: var(--surface-2);
+}
+[data-ui='koala'] .select__option.is-chosen {
+  font-weight: 500;
+}
+[data-ui='koala'] .select__check {
+  color: var(--accent-text);
+}
+[data-ui='koala'] .field {
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text);
+}
+/* Side by side, a label that wraps to two lines must not stretch its neighbour's input. */
+[data-ui='koala'] .settings__row {
+  align-items: end;
+}
+[data-ui='koala'] .field small {
+  color: var(--muted);
+  font-size: 12px;
+}
+[data-ui='koala'] .tag {
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+[data-ui='koala'] .tag--you,
+[data-ui='koala'] .tag--blocked {
+  color: var(--accent-text);
+}
+[data-ui='koala'] .chip {
+  padding: 2px 9px;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+[data-ui='koala'] .bar {
+  height: 6px;
+  border-radius: 999px;
+}
+[data-ui='koala'] .bar__fill {
+  border-radius: 999px;
+}
+[data-ui='koala'] .avatar {
+  border-radius: 50%;
+}
+[data-ui='koala'] .who .avatar,
+[data-ui='koala'] .tag .avatar {
+  border-radius: 50%;
+}
+[data-ui='koala'] .pip {
+  border-radius: 999px;
+}
+
+/* ===== Lists in the docks: inset rows with a rounded hover ===== */
+[data-ui='koala'] .team {
+  padding: 6px;
+}
+[data-ui='koala'] .team-row {
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  transition: background-color 0.16s var(--ease-out);
+}
+[data-ui='koala'] .team-row.is-selected {
+  background: var(--surface-3);
+}
+[data-ui='koala'] .team-row__name {
+  font-weight: 500;
+}
+[data-ui='koala'] .team-row__name small {
+  font-size: 12px;
+  font-weight: 400;
+}
+[data-ui='koala'] .team-row__now,
+[data-ui='koala'] .team-row__status {
+  font-size: 12px;
+}
+[data-ui='koala'] .team-row__status {
+  font-weight: 500;
+}
+[data-ui='koala'] .group {
+  padding: 10px 6px 2px;
+}
+[data-ui='koala'] .group__title,
+[data-ui='koala'] .section__title,
+[data-ui='koala'] .palette__group,
+[data-ui='koala'] .feed__title,
+[data-ui='koala'] .guide__eyebrow,
+[data-ui='koala'] .event__eyebrow,
+[data-ui='koala'] .modal__card h4 {
+  font-family: var(--font);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+[data-ui='koala'] .group__title {
+  padding: 4px 10px 6px;
+}
+[data-ui='koala'] .row {
+  padding: 10px 12px 10px 10px;
+  border-radius: 12px;
+  transition: background-color 0.16s var(--ease-out);
+}
+[data-ui='koala'] .row__stripe {
+  border-radius: 999px;
+}
+[data-ui='koala'] .row__title {
+  font-weight: 500;
+}
+[data-ui='koala'] .row__meta {
+  font-size: 12px;
+}
+[data-ui='koala'] .row.is-guided {
+  border-radius: 12px;
+}
+
+/* The drop-downs of the dark top bar are light surfaces: their text takes the light ink too. */
+[data-ui='koala'][data-theme='light'] .topbar :is(.menu, .audio__menu, .popover) {
+  color: var(--text);
+}
+
+/* ===== Floating surfaces: hairline ring and a soft shadow instead of a border ===== */
+[data-ui='koala']
+  :is(
+    .agent-pop,
+    .menu,
+    .audio__menu,
+    .popover,
+    .toast,
+    .panel-error,
+    .tour__card,
+    .founder,
+    .limit-banner,
+    .feed
+  ) {
+  border: 0;
+  box-shadow:
+    var(--shadow),
+    0 0 0 1px var(--border);
+}
+[data-ui='koala'] .agent-pop {
+  padding: 16px;
+  border-radius: 20px;
+}
+[data-ui='koala'] .agent-pop__name {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+[data-ui='koala'] .agent-pop__role {
+  font-weight: 500;
+}
+[data-ui='koala'] .agent-screen {
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+[data-ui='koala'] .agent-screen[data-mode='waiting'] {
+  box-shadow: inset 0 0 0 1px var(--warn);
+}
+[data-ui='koala'] .agent-screen__title {
+  font-weight: 600;
+}
+[data-ui='koala'] .agent-screen__now {
+  font-weight: 600;
+}
+/* The model and effort read as one phrase: they wrap as words, not letter by letter. */
+[data-ui='koala'] .kv dd.mono {
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+
+/* ===== Task card ===== */
+[data-ui='koala'] .card__head {
+  padding: 16px 16px 0;
+}
+[data-ui='koala'] .card__title {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+/* Koala's default tabs: a muted track, the open tab a raised segment. */
+[data-ui='koala'] .tabs {
+  align-self: flex-start;
+  max-width: calc(100% - 32px);
+  overflow-x: auto;
+  margin: 12px 16px 0;
+  padding: 3px;
+  gap: 2px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+[data-ui='koala'] .tab {
+  height: 28px;
+  margin: 0;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background-color 0.16s var(--ease-out),
+    color 0.16s var(--ease-out);
+}
+[data-ui='koala'] .tab.is-on {
+  background: var(--raised);
+  color: var(--text);
+  box-shadow:
+    var(--shadow-xs),
+    0 0 0 1px var(--border);
+}
+[data-ui='koala'] .tab small {
+  font-weight: 500;
+}
+[data-ui='koala'] .card__body {
+  padding: 16px;
+  gap: 16px;
+}
+[data-ui='koala'] .section__title {
+  margin-bottom: 8px;
+  color: var(--muted);
+}
+[data-ui='koala'] .notice {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+[data-ui='koala'] .notice--warn {
+  border-color: color-mix(in oklch, var(--warn) 30%, transparent);
+  background: var(--warn-soft);
+}
+[data-ui='koala'] .notice__title,
+[data-ui='koala'] .pr__title,
+[data-ui='koala'] .toast__title,
+[data-ui='koala'] .menu__head,
+[data-ui='koala'] .knowledge__title,
+[data-ui='koala'] .mode__title {
+  font-weight: 600;
+}
+[data-ui='koala'] .pr {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: transparent;
+  box-shadow: var(--shadow-xs);
+}
+[data-ui='koala'] .ci {
+  font-weight: 500;
+}
+[data-ui='koala'] .stat {
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+[data-ui='koala'] .stat b {
+  font-size: 16px;
+  font-weight: 600;
+}
+[data-ui='koala'] .tick {
+  border-radius: 5px;
+}
+[data-ui='koala'] .file {
+  border-radius: 10px;
+}
+[data-ui='koala'] .file.is-on {
+  background: var(--surface-3);
+}
+[data-ui='koala'] .diff {
+  border-radius: 14px;
+}
+[data-ui='koala'] .log__item {
+  border-radius: 8px;
+}
+[data-ui='koala'] .card__actions {
+  gap: 8px;
+  padding: 12px 16px;
+}
+
+/* ===== Over the office ===== */
+[data-ui='koala'] .feed {
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  max-height: 40px;
+  border-radius: 16px;
+  background: color-mix(in oklch, var(--surface) 88%, transparent);
+}
+[data-ui='koala'] .feed.is-open {
+  max-height: var(--feed-h, 220px);
+}
+[data-ui='koala'] .feed__head {
+  height: 40px;
+  padding: 0 8px 0 6px;
+}
+[data-ui='koala'] .feed__toggle {
+  border-radius: 10px;
+}
+[data-ui='koala'] .feed__title {
+  font-size: 13px;
+  color: var(--text);
+}
+[data-ui='koala'] .feed__filters {
+  padding: 2px;
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+[data-ui='koala'] .feed__filters button {
+  height: 24px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+}
+[data-ui='koala'] .feed__filters button.is-on {
+  background: var(--raised);
+  box-shadow:
+    var(--shadow-xs),
+    0 0 0 1px var(--border);
+}
+[data-ui='koala'] .feed__item {
+  border-radius: 8px;
+}
+[data-ui='koala'] .limit-banner {
+  padding: 12px 16px;
+  border-radius: 16px;
+  box-shadow:
+    var(--shadow),
+    0 0 0 1px color-mix(in oklch, var(--accent) 45%, transparent);
+}
+[data-ui='koala'] :is(.limit-banner--auth, .limit-banner--billing) {
+  box-shadow:
+    var(--shadow),
+    0 0 0 1px color-mix(in oklch, var(--danger) 50%, transparent);
+}
+[data-ui='koala'] .limit-banner__title {
+  font-weight: 600;
+}
+/* A toast's tone is its icon: no coloured edge. */
+[data-ui='koala'] .toast {
+  padding: 12px 8px 12px 14px;
+  border-radius: 16px;
+}
+[data-ui='koala'] .toast__close {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 8px;
+}
+[data-ui='koala'] .toast__close:hover {
+  background: var(--surface-2);
+}
+[data-ui='koala'] .panel-error {
+  border-radius: 16px;
+  box-shadow:
+    var(--shadow),
+    0 0 0 1px color-mix(in oklch, var(--danger) 50%, transparent);
+}
+
+/* ===== Queue, menus, palette ===== */
+[data-ui='koala'] .badge {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+[data-ui='koala'] .badge--zero {
+  background: var(--surface-3);
+  color: var(--muted);
+}
+[data-ui='koala'] .menu {
+  overflow: hidden auto;
+  border-radius: 16px;
+}
+[data-ui='koala'] .menu__head {
+  padding: 12px 10px 12px 14px;
+}
+[data-ui='koala'] .q {
+  padding: 12px 14px;
+}
+[data-ui='koala'] .q__title {
+  font-weight: 500;
+}
+[data-ui='koala'] .audio__menu {
+  padding: 12px;
+  border-radius: 16px;
+}
+[data-ui='koala'] .palette {
+  border: 0;
+  border-radius: 20px;
+  box-shadow:
+    var(--shadow-xl),
+    0 0 0 1px var(--border);
+}
+[data-ui='koala'] .palette__input {
+  padding: 16px 18px;
+  font-size: 15px;
+}
+[data-ui='koala'] .palette__list {
+  padding: 8px;
+}
+[data-ui='koala'] .palette__group {
+  padding: 8px 10px 4px;
+  color: var(--muted);
+}
+[data-ui='koala'] .palette__item {
+  border-radius: 12px;
+}
+[data-ui='koala'] .palette__item.is-on {
+  background: var(--surface-3);
+}
+[data-ui='koala'] .palette__label {
+  font-weight: 500;
+}
+[data-ui='koala'] .event__eyebrow,
+[data-ui='koala'] .guide__eyebrow {
+  color: var(--accent-text);
+}
+[data-ui='koala'] .fly {
+  font-weight: 600;
+}
+
+/* ===== Dialogs ===== */
+[data-ui='koala'] .modal__card {
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--border-soft);
+  border-radius: 20px;
+  box-shadow:
+    var(--shadow-xl),
+    0 0 0 1px var(--border-soft);
+  animation: pop 0.24s var(--ease-out);
+}
+[data-ui='koala'] .modal__card--event {
+  padding: 0;
+}
+[data-ui='koala'] .modal__card h3 {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+[data-ui='koala'] .modal__card h4 {
+  margin: 16px 0 8px;
+  color: var(--muted);
+}
+[data-ui='koala'] :is(.knowledge__note, .review, .snippet) {
+  border-radius: 12px;
+}
+/* The interface kit (ui/kit): the standard dialog, steps, choice cards, folded settings. */
+[data-ui='koala'] .modal__card.dialog {
+  gap: 0;
+  padding: 0;
+}
+[data-ui='koala'] .dialog__head {
+  padding: 18px 16px 12px 20px;
+}
+[data-ui='koala'] .dialog__body {
+  padding: 4px 20px 20px;
+}
+[data-ui='koala'] .dialog__foot {
+  padding: 14px 20px;
+  border-top-color: var(--border-soft);
+}
+[data-ui='koala'] .steps {
+  font-weight: 500;
+}
+[data-ui='koala'] .steps__mark {
+  font-weight: 600;
+}
+[data-ui='koala'] .steps__item--done .steps__mark {
+  color: var(--accent-text);
+}
+[data-ui='koala'] .choice {
+  border-radius: 14px;
+  background: transparent;
+  box-shadow: var(--shadow-xs);
+  transition:
+    background-color 0.16s var(--ease-out),
+    border-color 0.16s var(--ease-out),
+    box-shadow 0.16s var(--ease-out);
+}
+[data-ui='koala'] .choice:hover {
+  border-color: var(--border);
+  background: var(--surface-2);
+}
+[data-ui='koala'] .choice.is-on {
+  border-color: var(--accent);
+  background: transparent;
+  box-shadow: 0 0 0 3px var(--ring);
+}
+[data-ui='koala'] .choice--static,
+[data-ui='koala'] .choice--static:hover {
+  background: var(--surface-2);
+  box-shadow: none;
+}
+[data-ui='koala'] .choice__icon {
+  border-radius: 10px;
+}
+[data-ui='koala'] .choice__title {
+  font-weight: 500;
+}
+[data-ui='koala'] .choice__aside {
+  font-weight: 400;
+}
+[data-ui='koala'] .disclosure {
+  border-radius: 14px;
+}
+[data-ui='koala'] .disclosure__head {
+  font-weight: 500;
+}
+[data-ui='koala'] .disclosure__summary {
+  font-weight: 400;
+}
+[data-ui='koala'] .popover {
+  padding: 16px;
+  border-radius: 16px;
+}
+[data-ui='koala'] .office-info__title {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 600;
+}
+[data-ui='koala'] .office-ladder__step {
+  border-radius: 10px;
+}
+[data-ui='koala'] .office-ladder__step--current {
+  background: transparent;
+  box-shadow: 0 0 0 3px var(--ring);
+}
+/* A quiet destructive action (letting an agent go): red text, the soft fill only on hover. */
+[data-ui='koala'] .btn--ghost.btn--danger {
+  background: transparent;
+}
+[data-ui='koala'] .btn--ghost.btn--danger:hover:not(:disabled) {
+  background: var(--danger-soft);
+}
+/* Koala's switch: a grey pill that turns accent, a white knob with a soft shadow. */
+[data-ui='koala'] .switch__track {
+  width: 36px;
+  height: 20px;
+  margin-top: 0;
+  background: var(--border-strong);
+  box-shadow: none;
+  transition: background-color 0.16s var(--ease-out);
+}
+[data-ui='koala'] .switch__thumb {
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  background: var(--accent-ink);
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.16s var(--ease-out);
+}
+[data-ui='koala'] .switch__input:checked + .switch__track .switch__thumb {
+  transform: translateX(16px);
+  background: var(--accent-ink);
+}
+[data-ui='koala'] .switch__input:focus-visible + .switch__track {
+  outline: 0;
+  box-shadow: 0 0 0 3px var(--ring);
+}
+/* A split dialog (Settings, the version history): Koala's side navigation, the open tab a soft
+ * grey row. */
+[data-ui='koala'] .dialog--split .dialog__body {
+  padding: 0;
+}
+[data-ui='koala'] .dialog__pane {
+  padding: 4px 20px 20px;
+}
+[data-ui='koala'] .tabs.tabs--vertical {
+  align-self: stretch;
+  max-width: none;
+  margin: 0;
+  gap: 2px;
+  border-radius: 0;
+  background: transparent;
+  overflow-x: visible;
+}
+[data-ui='koala'] .dialog__side {
+  padding: 4px 12px 16px 16px;
+  border-right: 1px solid var(--border-soft);
+  overflow-y: auto;
+}
+[data-ui='koala'] .tabs--vertical .tab {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-size: 13.5px;
+}
+[data-ui='koala'] .tabs--vertical .tab--hint {
+  height: auto;
+  padding: 7px 10px;
+}
+[data-ui='koala'] .tabs--vertical .tab:hover {
+  background: var(--surface-2);
+}
+[data-ui='koala'] .tabs--vertical .tab.is-on {
+  background: var(--surface-2);
+  box-shadow: none;
+  font-weight: 600;
+}
+[data-ui='koala'] .tabs--vertical .tab.is-on .tab__icon {
+  color: var(--accent-text);
+}
+[data-ui='koala'] .settings-pane__title {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 16px;
+}
+@media (max-width: 640px) {
+  /* A row of tabs here (the screen turns them horizontal): Koala's segmented track. */
+  [data-ui='koala'] .dialog__side {
+    justify-self: start;
+    margin: 0 16px 10px;
+    padding: 3px;
+    border-right: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+}
+[data-ui='koala'] .save__confirm {
+  border-color: color-mix(in oklch, var(--danger) 45%, transparent);
+  border-radius: 12px;
+  background: var(--danger-soft);
+}
+
+/* Release, while-you-were-away and the tour: what was pixel type is the heading face. */
+[data-ui='koala'] :is(.modal__card--release, .modal__card--away) h3 {
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--text);
+}
+[data-ui='koala'] .review__score {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+[data-ui='koala'] .releases__score {
+  color: var(--accent-text);
+}
+
+/* What's new: the banner in Koala's accent, the version in the heading face, big and tight. */
+[data-ui='koala'] .modal__card--notes {
+  padding: 0;
+  gap: 0;
+}
+[data-ui='koala'] .notes__banner {
+  padding: 18px 22px;
+  border-bottom: 0;
+  background:
+    radial-gradient(circle at 1px 1px, oklch(1 0 0 / 16%) 1px, transparent 1.6px) 0 0 / 10px 10px,
+    linear-gradient(
+      115deg,
+      var(--accent) 0%,
+      color-mix(in oklch, var(--accent), oklch(0.58 0.22 12) 55%) 100%
+    );
+}
+[data-ui='koala'] .notes__eyebrow {
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+[data-ui='koala'] .modal__card .notes__title {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+[data-ui='koala'] .notes__version {
+  font-family: var(--font-heading);
+  font-size: 46px;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  text-shadow: none;
+}
+[data-ui='koala'] .notes__body {
+  padding: 20px 22px 14px;
+}
+[data-ui='koala'] .notes__actions {
+  padding: 14px 22px 18px;
+  border-top-color: var(--border-soft);
+}
+[data-ui='koala'] .notes__kind {
+  border-radius: 999px;
+}
+[data-ui='koala'] .notes__label {
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+[data-ui='koala'] :is(.notes__item--new .notes__label, .history__mine) {
+  color: var(--accent-text);
+}
+/* The version history: the versions in the heading face, the chosen one big beside its notes. */
+[data-ui='koala'] .history-dialog .tab__label {
+  font-family: var(--font-heading);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--accent-text);
+}
+[data-ui='koala'] .history-note__head {
+  border-bottom-color: var(--border-soft);
+}
+[data-ui='koala'] .history-note__version {
+  font-family: var(--font-heading);
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: var(--accent-text);
+}
+[data-ui='koala'] .modal__card .history-note__title {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+/* A release heads its line in the heading face; its updates are quieter, on a hairline. */
+[data-ui='koala'] .history-dialog .tab--release .tab__label {
+  font-size: 20px;
+  letter-spacing: -0.03em;
+}
+[data-ui='koala'] .history-dialog .tab--release .tab__hint {
+  font-weight: 600;
+}
+[data-ui='koala'] .history-dialog .tabs--vertical .tab--update::before {
+  background: var(--border);
+}
+[data-ui='koala'] .history-dialog .tab--update .tab__label {
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+[data-ui='koala'] .history-dialog .tab--update.is-on .tab__label {
+  color: var(--accent-text);
+}
+[data-ui='koala'] :is(.history-note__kind, .modal__card .history-updates__title) {
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+[data-ui='koala'] .history-note--release .history-note__kind {
+  color: var(--accent-text);
+}
+[data-ui='koala'] .history-note--release .history-note__version {
+  font-size: 40px;
+}
+[data-ui='koala'] .history-updates {
+  border-top-color: var(--border-soft);
+}
+[data-ui='koala'] .history-updates__item {
+  border-radius: 10px;
+}
+[data-ui='koala'] .history-updates__version {
+  font-family: var(--font-heading);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--accent-text);
+}
+[data-ui='koala'] .rail__notes {
+  height: auto;
+  margin-bottom: 2px;
+}
+[data-ui='koala'] .rail__version {
+  font-weight: 500;
+  color: var(--faint);
+}
+[data-ui='koala'] .settings--about {
+  border-top-color: var(--border);
+}
+
+/* ===== Start screen ===== */
+[data-ui='koala'] .modal--start {
+  backdrop-filter: blur(6px);
+}
+[data-ui='koala'] .modal__card--start {
+  padding: 28px 32px 24px;
+  border-radius: 24px;
+}
+[data-ui='koala'] .modal__card .start__title {
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+[data-ui='koala'] .start__pitch {
+  font-size: 15.5px;
+}
+[data-ui='koala'] .start__pitch b {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+[data-ui='koala'] .mode {
+  padding: 16px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  box-shadow:
+    var(--shadow-xs),
+    0 0 0 1px var(--border);
+  transition: box-shadow 0.16s var(--ease-out);
+}
+[data-ui='koala'] button.mode:hover {
+  box-shadow:
+    var(--shadow-s),
+    0 0 0 1px color-mix(in oklch, var(--text) 22%, transparent);
+}
+[data-ui='koala'] .mode.is-on {
+  box-shadow:
+    0 0 0 1.5px var(--accent),
+    0 0 0 5px var(--ring);
+}
+[data-ui='koala'] .mode__note--sim {
+  color: var(--accent-text);
+}
+[data-ui='koala'] .snippet {
+  background: var(--surface-2);
+  color: var(--text);
+}
+[data-ui='koala'] .start__actions .btn--primary {
+  height: 40px;
+  padding: 0 20px;
+}
+
+/* ===== Guide and tour ===== */
+[data-ui='koala'] .guide {
+  padding: 16px 18px;
+  border: 0;
+  border-radius: 20px;
+  box-shadow:
+    var(--shadow),
+    0 0 0 1px color-mix(in oklch, var(--accent) 50%, transparent),
+    0 0 0 5px var(--ring);
+}
+[data-ui='koala'] .guide__steps span {
+  border-radius: 999px;
+}
+[data-ui='koala'] .guide h3 {
+  font-weight: 600;
+}
+[data-ui='koala'] .tour__spot {
+  border-radius: 16px;
+}
+[data-ui='koala'] .tour__card {
+  padding: 14px 16px;
+  border-radius: 16px;
+}
+[data-ui='koala'] .tour__card h4 {
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ===== What waits for you: plan, review, question (milestones 13–15) ===== */
+[data-ui='koala'] :is(.plan, .owner-review, .question) {
+  border: 1px solid color-mix(in oklch, var(--accent) 30%, transparent);
+  border-radius: 16px;
+  background: transparent;
+  box-shadow: var(--shadow-xs);
+}
+[data-ui='koala'] :is(.plan-step, .check-run, .report-sub, .owner-review__status) {
+  border-radius: 12px;
+}
+[data-ui='koala'] .report-sub {
+  background: transparent;
+}
+
+/* ===== The founder: your turn a blue bubble, its answer a document ===== */
+[data-ui='koala'] .founder {
+  border-radius: 20px;
+  box-shadow:
+    var(--shadow-xl),
+    0 0 0 1px var(--border);
+}
+[data-ui='koala'] .founder__head {
+  padding: 10px 12px;
+}
+[data-ui='koala'] .founder-msg {
+  padding: 8px 12px;
+  border-radius: 16px;
+  font-size: 13px;
+}
+[data-ui='koala'] .founder-msg--owner {
+  border-bottom-right-radius: 6px;
+  background: oklch(0.55 0.21 262);
+  color: oklch(1 0 0);
+}
+[data-ui='koala'] .founder-msg--owner :is(.founder-msg__meta, .muted, .faint) {
+  color: oklch(1 0 0 / 75%);
+}
+[data-ui='koala'] .founder-msg--founder {
+  max-width: 100%;
+  padding: 2px 0;
+  background: transparent;
+}
+[data-ui='koala'] .founder-msg--announce {
+  padding: 2px 0 2px 10px;
+  border-left: 2px solid var(--accent);
+  border-radius: 0;
+  background: transparent;
+}
+[data-ui='koala'] .founder__form {
+  padding: 10px 12px;
+}
+
+/* ===== Narrow windows: below 860px the frame goes and the sheet fills the window ===== */
+@media (max-width: 1100px) {
+  [data-ui='koala'] .brand {
+    min-width: 72px;
+    max-width: 140px;
+  }
+}
+@media (max-width: 860px) {
+  [data-ui='koala'] .body {
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  [data-ui='koala'] .dock {
+    background: var(--surface);
+  }
+}
+
+/* Statistics (decision 37): Koala's segmented tabs in the dialog's head, cards set off by a hairline ring. */
+[data-ui='koala'] .stats-dialog__tabs {
+  justify-self: start;
+  max-width: 100%;
+  margin: 0;
+}
+[data-ui='koala'] .stats-pane {
+  padding-top: 6px;
+}
+[data-ui='koala'] .stats-pane .stats-section {
+  margin: 4px 0 -6px;
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+[data-ui='koala'] .tile {
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+[data-ui='koala'] .chart-card {
+  padding: 14px;
+  border-radius: 16px;
+  background: transparent;
+  box-shadow: 0 0 0 1px var(--border);
+}
+[data-ui='koala'] .tile__icon {
+  border-radius: 8px;
+  background: color-mix(in oklch, var(--tile) 16%, transparent);
+}
+[data-ui='koala'] .tile__value {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+[data-ui='koala'] .modal__card .chart-card__title {
+  margin: 2px 0 0;
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+}
+[data-ui='koala'] .segmented--small {
+  padding: 2px;
+  border-radius: 10px;
+}
+[data-ui='koala'] .segmented--small .btn {
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+[data-ui='koala'] .chart-box:focus-visible {
+  box-shadow: 0 0 0 3px var(--ring);
+}
+[data-ui='koala'] .chart__dot {
+  stroke: var(--surface);
+}
+[data-ui='koala'] .chart-tip {
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+[data-ui='koala'] :is(.chart-tip__value, .bars__value, .share__value) {
+  font-weight: 600;
+}
+[data-ui='koala'] .bars__label {
+  font-weight: 500;
+}
+[data-ui='koala'] :is(.bars__main, .share__item) {
+  border-radius: 10px;
+}
+[data-ui='koala'] .chart-table thead th {
+  font-weight: 500;
+}
+/* The «Readiness» screen: its items are Koala's cards. */
+[data-ui='koala'] .ready-item {
+  border-radius: 14px;
+  background: transparent;
+  box-shadow: var(--shadow-xs);
+}
+[data-ui='koala'] .ready-item__mark {
+  border-radius: 10px;
+}
+[data-ui='koala'] .ready-item__title {
+  font-weight: 600;
+}
+[data-ui='koala'] .ready-item__note {
+  font-weight: 400;
+}
+[data-ui='koala'] .ready-sign-in {
+  border-radius: 12px;
+}
+[data-ui='koala'] .ready-sign-in__device {
+  font-weight: 600;
+}
+[data-ui='koala'] .ready-row {
+  border-radius: 14px;
+  background: transparent;
+  box-shadow: var(--shadow-xs);
+}

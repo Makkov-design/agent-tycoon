@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://makkov-design.github.io/agent-tycoon/sitemap.xml

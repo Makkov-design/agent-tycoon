@@ -1,0 +1,11 @@
+pnpm-lock.yaml
+**/dist
+**/coverage
+.data
+packages/shared/test/fixtures/saves/*.json
+apps/desktop/stage
+apps/desktop/release
+site/demo
+site/.hallmark
+site/tokens.css
+site/base.css

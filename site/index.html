@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agent Tycoon: an office of real AI agents that ships your code</title>
+    <meta
+      name="description"
+      content="An open-source tycoon game where the people at the desks are real Claude Code agents. Post a task, watch the office plan, build and review it, get a branch and a pull request."
+    />
+    <link rel="canonical" href="https://makkov-design.github.io/agent-tycoon/" />
+    <meta name="theme-color" content="#0f0415" />
+    <link rel="icon" href="img/mark-tile.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="img/icon-256.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Agent Tycoon: real agents, real commits" />
+    <meta
+      property="og:description"
+      content="An open-source tycoon game where the people at the desks are real Claude Code agents working in your git repository."
+    />
+    <meta property="og:url" content="https://makkov-design.github.io/agent-tycoon/" />
+    <meta property="og:image" content="https://makkov-design.github.io/agent-tycoon/img/social.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="fonts/bungee-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/chivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="img/office-loop-poster.webp" as="image" fetchpriority="high" />
+    <link rel="stylesheet" href="fonts.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="top" data-top>
+      <a class="announce" href="https://github.com/Makkov-Office/agent-tycoon-releases/releases/latest">
+        <span class="announce__lead">Open source under the MIT licence.</span>
+        <span data-version-line>The latest version is out for Windows.</span>
+      </a>
+      <nav class="bar" aria-label="Main">
+        <div class="container bar__in">
+          <a class="wordmark" href="#main" aria-label="Agent Tycoon, to the top">
+            <img src="img/mark.svg" alt="" width="32" height="32" />
+            <span>Agent Tycoon</span>
+          </a>
+          <div class="bar__links">
+            <a href="#how">How it works</a>
+            <a href="demo/" data-demo-link>Demo</a>
+            <a href="https://github.com/Makkov-design/agent-tycoon">GitHub</a>
+            <a
+              class="btn btn--small"
+              href="https://github.com/Makkov-Office/agent-tycoon-releases/releases/latest"
+              data-download
+              >Download</a
+            >
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="container hero__in">
+          <h1 class="split"><span>Real agents.</span> <span>Real commits.</span></h1>
+          <div class="hero__side">
+            <p class="lead">A tycoon game staffed by Claude Code agents working in your repository.</p>
+            <div class="actions">
+              <a
+                class="btn"
+                href="https://github.com/Makkov-Office/agent-tycoon-releases/releases/latest"
+                data-download
+              >
+                Download for Windows
+              </a>
+              <a class="btn btn--secondary" href="demo/" data-demo-link>Play the demo</a>
+            </div>
+            <p class="note">Free and open source. Windows 10 or 11, 64-bit.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="office" aria-label="The office">
+        <div class="container">
+          <figure
+            class="stage crt"
+            data-loop
+            data-slot="office"
+            data-kind="product"
+            data-alt="The studio office in the evening with fifteen agents at work"
+          >
+            <video
+              class="stage__media"
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="img/office-loop-poster.webp"
+              width="1216"
+              height="684"
+              data-keep
+            >
+              <source src="img/office-loop.webm" type="video/webm" />
+              <source src="img/office-loop.mp4" type="video/mp4" />
+            </video>
+            <div class="stage__controls" data-keep>
+              <button class="btn btn--secondary btn--small" type="button" data-loop-toggle>Pause</button>
+              <button class="btn btn--small" type="button" data-play-live>Play it here</button>
+            </div>
+          </figure>
+          <p class="caption">The demo studio, recorded from the game: fifteen simulated agents.</p>
+
+          <dl class="score">
+            <div>
+              <dt>roles on the team</dt>
+              <dd class="figure">5</dd>
+            </div>
+            <div>
+              <dt>agents on one team</dt>
+              <dd class="figure figure--2">30</dd>
+            </div>
+            <div>
+              <dt>offices to grow through</dt>
+              <dd class="figure">3</dd>
+            </div>
+            <div>
+              <dt>agents working at once</dt>
+              <dd class="figure figure--2">8</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="flow" id="how">
+        <div class="container flow__in">
+          <figure
+            class="flow__shot crt"
+            data-flow-shot
+            data-slot="board"
+            data-kind="product"
+            data-alt="The game window: the team on the left, the office in the middle, the task board on the right"
+          >
+            <img
+              src="img/app-board.webp"
+              width="2400"
+              height="1500"
+              loading="lazy"
+              alt="The game window: the team list, the office with agents talking, and a task board with tasks in progress, in review and done"
+            />
+          </figure>
+          <div class="flow__text">
+            <h2>From one sentence to a pull request</h2>
+            <ol class="stages" data-stages>
+              <li data-stage="1">
+                <h3>You write the task</h3>
+                <p>Plain words on the board. No ticket form.</p>
+              </li>
+              <li data-stage="2">
+                <h3>The manager plans it</h3>
+                <p>A manager agent splits it into subtasks for the right desks.</p>
+              </li>
+              <li data-stage="3">
+                <h3>Developers build it</h3>
+                <p>
+                  Every task gets its own git worktree and a branch like <code>agent-tycoon/12-backend</code>.
+                </p>
+              </li>
+              <li data-stage="4">
+                <h3>QA reviews it</h3>
+                <p>Rework goes back to the desk. A third rejection lands on yours.</p>
+              </li>
+              <li data-stage="5">
+                <h3>You get the branch</h3>
+                <p>Commits, the diff, the cost and, if you want one, a draft pull request.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="versus">
+        <div class="container">
+          <div class="head head--split">
+            <h2>Half game, half engineering team</h2>
+            <p class="lead">Every bubble, point and bug in the office mirrors real work.</p>
+          </div>
+          <div class="duel" role="table" aria-label="The game side and the tool side">
+            <div class="duel__row duel__row--head" role="row">
+              <span role="columnheader" class="visually-hidden">What</span>
+              <span role="columnheader" class="duel__p1">It plays like a tycoon</span>
+              <span role="columnheader" class="duel__p2">It works like a team</span>
+            </div>
+            <div class="duel__row" role="row">
+              <span role="rowheader">The office</span>
+              <span role="cell">Grows from a garage into a studio for thirty</span>
+              <span role="cell">Every desk is one Claude Code agent</span>
+            </div>
+            <div class="duel__row" role="row">
+              <span role="rowheader">The score</span>
+              <span role="cell">Project points and a rating for each release</span>
+              <span role="cell">The cost of each task and the full agent log</span>
+            </div>
+            <div class="duel__row duel__row--lit" role="row">
+              <span role="rowheader">The clock</span>
+              <span role="cell">Daylight in the windows follows your real time</span>
+              <span role="cell">When your Claude limit runs out, agents pause and resume</span>
+            </div>
+            <div class="duel__row" role="row">
+              <span role="rowheader">The boss</span>
+              <span role="cell">A founder you name and dress yourself</span>
+              <span role="cell">Agents cannot push. You decide what ships</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="rooms">
+        <div class="container">
+          <h2>The office grows with the team</h2>
+          <div class="switch" data-switch>
+            <div class="seg" role="tablist" aria-label="Offices">
+              <button role="tab" aria-selected="true" aria-controls="room-1" id="tab-1">Garage</button>
+              <button role="tab" aria-selected="false" aria-controls="room-2" id="tab-2" tabindex="-1">
+                Office
+              </button>
+              <button role="tab" aria-selected="false" aria-controls="room-3" id="tab-3" tabindex="-1">
+                Studio
+              </button>
+              <button role="tab" aria-selected="false" aria-controls="room-4" id="tab-4" tabindex="-1">
+                After dark
+              </button>
+            </div>
+            <section role="tabpanel" id="room-1" aria-labelledby="tab-1">
+              <figure
+                class="room crt"
+                data-slot="garage"
+                data-kind="product"
+                data-alt="The garage office by day"
+              >
+                <img
+                  src="img/office-garage-day.webp"
+                  width="1600"
+                  height="902"
+                  loading="lazy"
+                  alt="A small garage office with five agents at their desks by day"
+                />
+              </figure>
+              <p class="caption">The garage. Up to nine desks.</p>
+            </section>
+            <section role="tabpanel" id="room-2" aria-labelledby="tab-2" hidden>
+              <figure
+                class="room crt"
+                data-slot="office-2"
+                data-kind="product"
+                data-alt="The second office by day"
+              >
+                <img
+                  src="img/office-office-day.webp"
+                  width="1600"
+                  height="902"
+                  loading="lazy"
+                  alt="A mid-size office with ten agents, plants and a meeting corner"
+                />
+              </figure>
+              <p class="caption">The office. Twelve desks.</p>
+            </section>
+            <section role="tabpanel" id="room-3" aria-labelledby="tab-3" hidden>
+              <figure
+                class="room crt"
+                data-slot="studio"
+                data-kind="product"
+                data-alt="The studio full of agents"
+              >
+                <img
+                  src="img/office-studio-full.webp"
+                  width="1600"
+                  height="902"
+                  loading="lazy"
+                  alt="A large studio with thirty agents at work"
+                />
+              </figure>
+              <p class="caption">The studio at full strength: thirty agents.</p>
+            </section>
+            <section role="tabpanel" id="room-4" aria-labelledby="tab-4" hidden>
+              <figure
+                class="room crt"
+                data-slot="neon"
+                data-kind="product"
+                data-alt="The studio at night in the neon theme"
+              >
+                <img
+                  src="img/office-neon-night.webp"
+                  width="1600"
+                  height="902"
+                  loading="lazy"
+                  alt="The studio at eleven at night in the neon office theme"
+                />
+              </figure>
+              <p class="caption">Eleven at night in the neon theme. The light follows your clock.</p>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="terms">
+        <div class="container terms__in">
+          <h2>What it needs, what it never does</h2>
+          <dl class="rows">
+            <div>
+              <dt>Runs on your Claude plan</dt>
+              <dd>Agents use your Pro or Max limits. An API key works too.</dd>
+            </div>
+            <div>
+              <dt>Stays on your machine</dt>
+              <dd>The game and its server run locally. No account with us.</dd>
+            </div>
+            <div>
+              <dt>Keeps agents fenced in</dt>
+              <dd>Push, hard reset and writes outside the task’s worktree are blocked before they run.</dd>
+            </div>
+            <div>
+              <dt>Open to the last line</dt>
+              <dd>
+                MIT licence. Read it, fork it,
+                <a href="https://github.com/Makkov-design/agent-tycoon/blob/main/CONTRIBUTING.md"
+                  >send a pull request</a
+                >.
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="close">
+        <div class="container close__in">
+          <div class="close__text">
+            <h2 class="display-s">Open the office</h2>
+            <p class="lead">
+              The installer carries everything. Real agents also need Git and a Claude sign-in.
+            </p>
+            <div class="actions">
+              <a
+                class="btn"
+                href="https://github.com/Makkov-Office/agent-tycoon-releases/releases/latest"
+                data-download
+              >
+                Download for Windows
+              </a>
+              <a
+                class="btn btn--secondary"
+                href="https://github.com/Makkov-design/agent-tycoon#run-from-source"
+                >Run from source</a
+              >
+            </div>
+            <p class="note">On macOS and Linux it runs from source with Node 22 and pnpm.</p>
+          </div>
+          <figure
+            class="close__shot crt"
+            data-slot="release"
+            data-kind="product"
+            data-alt="The release card with the project's scores"
+          >
+            <img
+              src="img/app-release.webp"
+              width="2400"
+              height="1500"
+              loading="lazy"
+              alt="The release card in the game: quality 8, scope 10, balance 7, overall 8"
+            />
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer class="colophon">
+      <div class="container colophon__in">
+        <a class="wordmark" href="#main" aria-label="Agent Tycoon, to the top">
+          <img src="img/mark.svg" alt="" width="32" height="32" />
+          <span>Agent Tycoon</span>
+        </a>
+        <p>
+          An open-source project by Makkov under the MIT licence. Independent, not affiliated with Anthropic;
+          Claude and Claude Code are trademarks of Anthropic.
+        </p>
+        <ul class="colophon__links">
+          <li><a href="https://github.com/Makkov-design/agent-tycoon">Source code</a></li>
+          <li><a href="https://github.com/Makkov-Office/agent-tycoon-releases/releases">All releases</a></li>
+          <li>
+            <a href="https://github.com/Makkov-design/agent-tycoon/blob/main/CHANGELOG.md">Changelog</a>
+          </li>
+          <li><a href="https://github.com/Makkov-design/agent-tycoon/blob/main/SECURITY.md">Security</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <script>
+      window.hallmarkSlots = (m) => {
+        for (const [k, v] of Object.entries(m)) {
+          const s = document.querySelector(`[data-slot="${k}"]`);
+          if (!s) continue;
+          const im = new Image();
+          im.src = typeof v === 'string' ? v : v.src;
+          im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || '';
+          s.querySelectorAll(':scope > img').forEach((o) => o.remove());
+          s.prepend(im);
+        }
+      };
+      document.querySelectorAll('[data-slot] img').forEach((i) => {
+        if (i.complete && !i.naturalWidth) i.remove();
+        else i.addEventListener('error', () => i.remove(), { once: true });
+      });
+    </script>
+    <script src="page.js" defer></script>
+  </body>
+</html>

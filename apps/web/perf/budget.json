@@ -1,0 +1,16 @@
+{
+  "agents": 30,
+  "tier": "medium",
+  "pageStartMs": 2500,
+  "studioMs": 600,
+  "referenceCalibrationMs": 1300,
+  "slowSpeed": 0.48,
+  "idleCpuPercent": 8,
+  "idleScenePercent": 2.5,
+  "idleFpsMax": 22,
+  "workingCpuPercent": 18,
+  "busyFpsMin": 55,
+  "busyFrameMs": 8,
+  "drawCallsPerFrame": 40,
+  "memoryMb": 150
+}

@@ -1,0 +1,17 @@
+node_modules
+dist
+coverage
+.data
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+*.tsbuildinfo
+# Desktop packaging: staged resources and electron-builder's output.
+apps/desktop/stage
+apps/desktop/release
+# The website: the demo is built by the Pages workflow; design-check screenshots.
+site/demo
+.hallmark
+site/.hallmark

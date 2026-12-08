@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security problem privately
+    url: https://github.com/Makkov-design/agent-tycoon/security/advisories/new
+    about: For anything about the agent boundary or the local server, please do not open a public issue.
+  - name: Try the demo first
+    url: https://makkov-design.github.io/agent-tycoon/demo/
+    about: The demo office runs in the browser, with nothing to install.
+  - name: Latest release
+    url: https://github.com/Makkov-Office/agent-tycoon-releases/releases/latest
+    about: The Windows installer and the release notes.

@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint, typecheck, test, build
+    runs-on: ubuntu-latest
+    env:
+      # This job only typechecks the desktop shell; desktop-smoke below runs it.
+      ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm format:check
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      # The Windows installer ships this bundle (windows-installer.yml): it must start on plain Node.
+      - name: Start the bundled server and check /api/health
+        run: node apps/server/scripts/smoke-bundle.mjs --web apps/web/dist
+
+  desktop-smoke:
+    name: Desktop smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Launch Electron headless and check that the office renders
+        working-directory: apps/desktop
+        run: xvfb-run -a pnpm exec electron . --smoke --no-sandbox
+
+  perf-budget:
+    name: Office performance budget
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build the office with the perf hooks
+        run: pnpm --filter @agent-tycoon/web build
+        env:
+          VITE_BACKEND: local
+          VITE_PERF_HOOKS: '1'
+      - run: pnpm --filter @agent-tycoon/web exec playwright install --with-deps chromium
+      - name: Measure against apps/web/perf/budget.json
+        run: node apps/web/perf/budget.mjs --out perf-results.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-results
+          path: perf-results.json

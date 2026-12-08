@@ -1,0 +1,22 @@
+/* The page's three faces, served from this site (SIL Open Font License, see fonts/OFL.txt). */
+@font-face {
+  font-family: 'Bungee';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/bungee-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Chivo';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('fonts/chivo-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Silkscreen';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/silkscreen-700-latin.woff2') format('woff2');
+}

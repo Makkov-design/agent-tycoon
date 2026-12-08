@@ -1,0 +1,40 @@
+{
+  "name": "@agent-tycoon/web",
+  "version": "0.3.23",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "build:perf": "VITE_BACKEND=local VITE_PERF_HOOKS=1 vite build",
+    "perf": "node perf/budget.mjs",
+    "screens": "node perf/screens.mjs"
+  },
+  "dependencies": {
+    "@agent-tycoon/shared": "workspace:*",
+    "@fontsource-variable/nunito": "^5.3.0",
+    "@fontsource/dm-sans": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/press-start-2p": "^5.3.0",
+    "@tabler/icons-react": "^3.49.0",
+    "i18next": "^26.4.2",
+    "pixi.js": "^8.22.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "react-i18next": "^17.0.16",
+    "zustand": "^5.0.15"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "jsdom": "^30.1.2",
+    "playwright": "^1.63.0",
+    "vite": "^8.3.3",
+    "vitest": "^5.0.3"
+  }
+}

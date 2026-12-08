@@ -1,0 +1,104 @@
+/*
+ * Design tokens of Agent Tycoon (see docs/design/design-system.md).
+ * The dark theme is the default; `<html data-theme="light">` switches every token.
+ * Components never use a literal colour: they read these variables, so a theme is one block.
+ */
+:root {
+  /* surfaces */
+  --bg: #121119;
+  --surface: #1c1b26;
+  --surface-2: #252433;
+  --surface-3: #2e2d3d;
+  --border: #353449;
+  --border-strong: #4a4963;
+  --scrim: rgba(8, 7, 14, 0.6);
+  /* text */
+  --text: #ece9f4;
+  --muted: #9c99b0;
+  --faint: #6c6a80;
+  /* accent and semantic colours */
+  --accent: #f2b134;
+  --accent-hover: #ffc14a;
+  --accent-ink: #1b1a24;
+  --accent-shadow: #b07f1c;
+  --accent-soft: rgba(242, 177, 52, 0.14);
+  --link: #6db3ff;
+  --link-soft: rgba(109, 179, 255, 0.16);
+  --ok: #5bb36a;
+  --ok-soft: rgba(91, 179, 106, 0.16);
+  --warn: #e0a02c;
+  --warn-soft: rgba(224, 160, 44, 0.16);
+  --danger: #e5484d;
+  --danger-soft: rgba(229, 72, 77, 0.16);
+  /* roles */
+  --pm: #a07de8;
+  --architect: #35b3a9;
+  --developer: #4d8ee8;
+  --qa: #e8923a;
+  --designer: #e4609c;
+  /* points */
+  --design: #ff8ac2;
+  --tech: #7cc4ff;
+  /*
+   * Chart series, in a fixed order: blue, orange, aqua, yellow. Checked for colour-blind
+   * separation and contrast against the dark and the light surface (docs/design/design-system.md
+   * «Charts»); both looks use them.
+   */
+  --viz-1: #3987e5;
+  --viz-2: #d95926;
+  --viz-3: #199e70;
+  --viz-4: #c98500;
+  /* elevation, shape, type */
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.35);
+  --shadow-s: 0 4px 14px rgba(0, 0, 0, 0.35);
+  --radius: 10px;
+  --radius-s: 6px;
+  --font: 'Nunito Variable', 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: ui-monospace, 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, monospace;
+  --pixel: 'Press Start 2P', monospace;
+  /* legacy aliases used by older components */
+  --panel: var(--surface);
+  --panel-2: var(--surface-2);
+  --accent-2: var(--link);
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: #ecebe6;
+  --surface: #ffffff;
+  --surface-2: #f5f4f0;
+  --surface-3: #ebe9e3;
+  --border: #d9d6ce;
+  --border-strong: #bfbbb0;
+  --scrim: rgba(30, 28, 40, 0.45);
+  --text: #1e1c28;
+  --muted: #66647a;
+  --faint: #9896a8;
+  --accent: #d9961a;
+  --accent-hover: #e8a52a;
+  --accent-ink: #1b1a24;
+  --accent-shadow: #a8720f;
+  --accent-soft: rgba(217, 150, 26, 0.16);
+  --link: #1e6fd0;
+  --link-soft: rgba(30, 111, 208, 0.12);
+  --ok: #2f9a44;
+  --ok-soft: rgba(47, 154, 68, 0.14);
+  --warn: #b7791a;
+  --warn-soft: rgba(183, 121, 26, 0.14);
+  --danger: #d03a3f;
+  --danger-soft: rgba(208, 58, 63, 0.12);
+  --pm: #7d55d8;
+  --architect: #1f968c;
+  --developer: #2f72d0;
+  --qa: #cf7520;
+  --designer: #d0407f;
+  --design: #d0407f;
+  --tech: #2f72d0;
+  --viz-1: #2a78d6;
+  --viz-2: #eb6834;
+  --viz-3: #1baf7a;
+  --viz-4: #eda100;
+  --shadow: 0 10px 30px rgba(30, 28, 40, 0.18), 0 2px 6px rgba(30, 28, 40, 0.12);
+  --shadow-s: 0 4px 14px rgba(30, 28, 40, 0.14);
+  color-scheme: light;
+}

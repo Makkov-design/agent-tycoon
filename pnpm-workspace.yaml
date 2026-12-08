@@ -1,0 +1,11 @@
+packages:
+  - apps/*
+  - packages/*
+
+onlyBuiltDependencies:
+  - electron
+  - esbuild
+
+# electron-builder's Squirrel.Windows helper; the installer is NSIS, so its install script is not needed.
+ignoredBuiltDependencies:
+  - electron-winstaller

@@ -1,0 +1,57 @@
+# Packaging of the desktop app. `pnpm build` at the root, then `pnpm --filter
+# @agent-tycoon/desktop dist:win` on Windows (the windows-installer workflow does this).
+# The installer is NOT code-signed (the owner's decision of 2026-10-08): no certificate is
+# configured, so electron-builder skips signing and Windows SmartScreen warns about an
+# unknown publisher.
+appId: io.github.makkov-design.agent-tycoon
+productName: Agent Tycoon
+# The installed app's own name instead of the workspace's `@agent-tycoon/desktop`: it installs
+# into %LOCALAPPDATA%\Programs\agent-tycoon and keeps its data in %APPDATA%\Agent Tycoon
+# (Electron names the data folder after productName), apart from a clone's `pnpm desktop`.
+extraMetadata:
+  name: agent-tycoon
+  productName: Agent Tycoon
+directories:
+  output: release
+  buildResources: build
+# The shell itself; the server and the office live outside asar (scripts/stage.mjs).
+files:
+  - dist/**/*
+  - package.json
+# Copied from stage/ as a whole: electron-builder drops a node_modules folder at the top of a
+# copied folder, and stage/server/node_modules holds the Claude Code binary.
+extraResources:
+  - from: stage
+    to: .
+    filter: ['**/*']
+# Where the installed app looks for updates (src/updates.ts). The build writes this into
+# resources/app-update.yml and writes latest.yml next to the installer; the windows-installer
+# workflow uploads both, with the installer and its .blockmap, to a release of this public
+# repository, so installed apps keep one update address whatever happens to the game's own
+# repository. Nothing is published from here: builds run with `--publish never`.
+publish:
+  provider: github
+  owner: Makkov-Office
+  repo: agent-tycoon-releases
+  releaseType: release
+# No native modules: the server uses node:sqlite, built into Node.
+npmRebuild: false
+nodeGypRebuild: false
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+nsis:
+  oneClick: true
+  # Per user: installs under %LOCALAPPDATA%\Programs without administrator rights.
+  perMachine: false
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: Agent Tycoon
+  # The office's data folder survives an uninstall.
+  deleteAppDataOnUninstall: false
+  artifactName: Agent-Tycoon-Setup-${version}-${arch}.${ext}
+linux:
+  # Only for trying the packaged layout locally (`dist:dir`); no Linux installer is published.
+  target: dir
+  executableName: agent-tycoon

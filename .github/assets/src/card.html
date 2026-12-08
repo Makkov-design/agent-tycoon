@@ -1,0 +1,126 @@
+<!doctype html>
+<!-- The README banner and the social preview, rendered to PNG with a headless browser:
+     card.html?kind=banner at 1600x520, card.html?kind=social at 1280x640 (see README in this folder). -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../../site/fonts.css" />
+    <link rel="stylesheet" href="../../../site/tokens.css" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+      }
+      body {
+        position: relative;
+        overflow: hidden;
+        background: var(--color-paper);
+        color: var(--color-ink);
+        font-family: var(--font-body);
+      }
+      .office {
+        position: absolute;
+        top: 50%;
+        right: -9%;
+        width: 62%;
+        translate: 0 -50%;
+        mix-blend-mode: lighten;
+      }
+      .social .office {
+        right: -24%;
+        width: 76%;
+        top: 54%;
+      }
+      .grille {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          repeating-linear-gradient(
+            to right,
+            color-mix(in oklab, var(--color-crt-r) 5%, transparent) 0 1px,
+            color-mix(in oklab, var(--color-crt-g) 5%, transparent) 1px 2px,
+            color-mix(in oklab, var(--color-crt-b) 5%, transparent) 2px 3px
+          ),
+          repeating-linear-gradient(
+            to bottom,
+            transparent 0 2px,
+            color-mix(in oklab, var(--color-shade) 16%, transparent) 2px 3px
+          );
+      }
+      .shade {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to right, var(--color-paper) 0 38%, transparent 60%);
+      }
+      .text {
+        position: absolute;
+        left: 5%;
+        top: 50%;
+        translate: 0 -50%;
+        display: grid;
+        gap: 28px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        font: 400 34px/1 var(--font-display);
+        text-transform: uppercase;
+      }
+      .brand img {
+        width: 64px;
+        height: 64px;
+        image-rendering: pixelated;
+      }
+      h1 {
+        margin: 0;
+        font: 400 84px/1.02 var(--font-display);
+        text-transform: uppercase;
+        text-shadow:
+          -2px 0 0 var(--color-crt-r),
+          2px 0 0 var(--color-crt-c);
+      }
+      .social h1 {
+        font-size: 68px;
+      }
+      .social p {
+        max-width: 17em;
+      }
+      h1 span {
+        display: block;
+      }
+      p {
+        margin: 0;
+        max-width: 21em;
+        font-size: 27px;
+        font-weight: 700;
+        line-height: 1.35;
+        color: var(--color-ink-2);
+      }
+      .bar {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 14px;
+        background: linear-gradient(to right, var(--color-accent) 0 50%, var(--color-accent-2) 50% 100%);
+      }
+    </style>
+  </head>
+  <body>
+    <img class="office" src="../../../site/img/office-studio-evening.webp" alt="" />
+    <div class="shade"></div>
+    <div class="grille"></div>
+    <div class="text">
+      <div class="brand"><img src="../../../site/img/mark.svg" alt="" /><span>Agent Tycoon</span></div>
+      <h1><span>Real agents.</span><span>Real commits.</span></h1>
+      <p>An open-source tycoon game staffed by Claude Code agents that work in your repository.</p>
+    </div>
+    <div class="bar"></div>
+    <script>
+      document.body.className = new URLSearchParams(location.search).get('kind') ?? 'banner';
+    </script>
+  </body>
+</html>
